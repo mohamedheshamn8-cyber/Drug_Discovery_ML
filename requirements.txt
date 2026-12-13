@@ -16,8 +16,9 @@ xgboost>=2.0        # optional: advanced model, not required for the MVP
 matplotlib>=3.7
 seaborn>=0.13
 
-# Interface (optional)
-streamlit>=1.30
+# Interface
+streamlit>=1.36
+plotly>=5.18
 
 # Testing
 pytest>=7.4
