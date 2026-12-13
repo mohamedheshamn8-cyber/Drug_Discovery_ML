@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data - regenerate with the download script, never commit
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.npz
+data/external/*
+!data/**/.gitkeep
+
+# Model artifacts - regenerate with the training phase
+models/*.joblib
+models/*.pkl
+
+# Generated reports
+reports/figures/*.png
+reports/results/*.json
+reports/results/*.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
