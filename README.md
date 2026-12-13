@@ -222,8 +222,19 @@ creates one. Nothing is simulated.
 
 ### Screenshots
 
-Not committed yet. Capture them locally after your first run and drop them in `docs/images/`:
-dashboard, single prediction, batch results, model performance.
+Captured from a real local run with a trained model.
+
+| Dashboard | Single prediction |
+|---|---|
+| ![Dashboard](docs/images/dashboard.png) | ![Single prediction](docs/images/single_prediction.png) |
+
+| Molecular visualization | Model performance |
+|---|---|
+| ![Molecular visualization](docs/images/molecular_visualization.png) | ![Model performance](docs/images/model_performance.png) |
+
+| Batch screening | Candidate ranking | About |
+|---|---|---|
+| ![Batch screening](docs/images/batch_screening.png) | ![Candidate ranking](docs/images/candidate_ranking.png) | ![About](docs/images/about.png) |
 
 ## Testing
 

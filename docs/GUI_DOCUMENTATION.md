@@ -107,5 +107,5 @@ train on deploy instead of committing it.
 - No authentication; it is a local or trusted-network tool.
 - Batch uploads are processed in memory, so very large files (hundreds of thousands of rows) will
   exhaust the container.
-- No screenshots are committed, because none could be captured in the environment where this was
-  built. Add them under `docs/images/` after your first local run.
+- Screenshots under `docs/images/` were captured from a real local run (headless Chrome against the
+  running server), with a trained model loaded. Re-capture them after a redesign.
