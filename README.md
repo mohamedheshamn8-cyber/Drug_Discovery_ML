@@ -70,7 +70,7 @@ flowchart LR
 | ML | scikit-learn | Random Forest, Logistic Regression, metrics |
 | Persistence | joblib | model artifact |
 | Visualisation | matplotlib | evaluation figures |
-| Interface | Streamlit | interactive scoring |
+| Interface | Streamlit, Plotly | interactive scoring and charts |
 | Testing | pytest | unit and integration tests |
 | CI | GitHub Actions | tests on every push and pull request |
 
@@ -184,17 +184,51 @@ drug-discovery-ml/
 │   ├── prediction/predict.py
 │   └── utils/helpers.py
 ├── models/             saved artifacts (gitignored)
-├── app/streamlit_app.py
+├── app/
+│   ├── streamlit_app.py
+│   ├── pages/          seven pages
+│   ├── components/     sidebar, metrics, charts, molecule viewer
+│   └── services/       model, prediction, screening
 ├── tests/
 ├── docs/
 ├── reports/{figures,results}
 └── .github/workflows/tests.yml
 ```
 
+## Graphical interface
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Seven pages, all driven by the same model artifact and the same `src/` modules:
+
+| Page | What it does |
+|---|---|
+| Dashboard | Dataset statistics, model metadata, session summary |
+| Single Prediction | One SMILES in, structure + descriptors + probability out |
+| Batch Screening | CSV upload, validation, ranking, CSV export |
+| Molecular Visualization | 2D structure, InChIKey, formula, descriptors |
+| Candidate Ranking | Filter, shortlist, compare, export |
+| Model Performance | Metrics, splits, baselines, confusion matrix, figures |
+| About | Method, stack, and the limits of the method |
+
+The interface contains no second copy of the ML pipeline. `app/services/` wraps the existing
+modules; `app/components/` holds the visual blocks. Full detail in
+[`docs/GUI_DOCUMENTATION.md`](docs/GUI_DOCUMENTATION.md).
+
+If no trained model exists, every prediction page stops and tells you the exact command that
+creates one. Nothing is simulated.
+
+### Screenshots
+
+Not committed yet. Capture them locally after your first run and drop them in `docs/images/`:
+dashboard, single prediction, batch results, model performance.
+
 ## Testing
 
 ```bash
-pytest tests -q      # 13 tests
+pytest tests -q      # 23 tests
 ```
 
 ## Limitations
