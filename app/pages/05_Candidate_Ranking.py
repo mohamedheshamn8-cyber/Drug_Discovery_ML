@@ -41,27 +41,33 @@ metrics.disclaimer(
 )
 
 st.subheader("Filters")
+
+# A session with a single compound gives identical min and max values, which
+# Streamlit rejects. Widen the bounds by one step in that case.
+mw_min = int(valid["molecular_weight"].min())
+mw_max = int(valid["molecular_weight"].max())
+if mw_max <= mw_min:
+    mw_max = mw_min + 1
+
+logp_min = float(valid["logp"].min())
+logp_max = float(valid["logp"].max())
+if logp_max <= logp_min:
+    logp_max = logp_min + 0.1
+
 left, middle, right = st.columns(3)
 with left:
     minimum = st.slider("Minimum predicted probability", 0.0, 1.0, 0.5, 0.05)
 with middle:
-    max_mw = st.slider(
-        "Maximum molecular weight",
-        int(valid["molecular_weight"].min()), int(valid["molecular_weight"].max()),
-        int(valid["molecular_weight"].max()), 10,
-    )
+    max_mw = st.slider("Maximum molecular weight", mw_min, mw_max, mw_max, 10)
 with right:
-    logp_range = st.slider(
-        "LogP range",
-        float(valid["logp"].min()), float(valid["logp"].max()),
-        (float(valid["logp"].min()), float(valid["logp"].max())), 0.1,
-    )
+    logp_range = st.slider("LogP range", logp_min, logp_max, (logp_min, logp_max), 0.1)
 
 shortlist = valid[
     (valid["activity_probability"] >= minimum)
     & (valid["molecular_weight"] <= max_mw)
     & (valid["logp"].between(logp_range[0], logp_range[1]))
 ].sort_values("activity_probability", ascending=False).reset_index(drop=True)
+shortlist = shortlist.drop(columns=["rank"], errors="ignore")
 shortlist.insert(0, "rank", range(1, len(shortlist) + 1))
 
 st.write(f"**{len(shortlist):,} of {len(valid):,} valid compounds** meet the current filters.")

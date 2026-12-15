@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-14T10:02:54.587095+00:00",
+  "target": "CHEMBL203",
+  "target_name": "Epidermal growth factor receptor",
+  "dataset": {
+    "n_compounds": 5911,
+    "n_active": 3854,
+    "n_inactive": 2057,
+    "fingerprint": "morgan_r2_2048bits",
+    "split_strategy": "scaffold"
+  },
+  "splits": [
+    {
+      "name": "train",
+      "n": 4138,
+      "n_active": 2672,
+      "active_fraction": 0.6457225712904785
+    },
+    {
+      "name": "validation",
+      "n": 591,
+      "n_active": 367,
+      "active_fraction": 0.6209813874788495
+    },
+    {
+      "name": "test",
+      "n": 1182,
+      "n_active": 815,
+      "active_fraction": 0.6895093062605753
+    }
+  ],
+  "test_metrics": {
+    "n_samples": 1182,
+    "n_active": 815,
+    "n_inactive": 367,
+    "threshold": 0.5,
+    "accuracy": 0.8477157360406091,
+    "precision": 0.8477546549835706,
+    "recall": 0.9496932515337423,
+    "f1": 0.8958333333333334,
+    "matthews_corrcoef": 0.6300802148577381,
+    "confusion_matrix": {
+      "tn": 228,
+      "fp": 139,
+      "fn": 41,
+      "tp": 774
+    },
+    "roc_auc": 0.9276758997676401,
+    "pr_auc": 0.9623965833560757
+  },
+  "validation_metrics": {
+    "n_samples": 591,
+    "n_active": 367,
+    "n_inactive": 224,
+    "threshold": 0.5,
+    "accuracy": 0.9204737732656514,
+    "precision": 0.9651162790697675,
+    "recall": 0.9046321525885559,
+    "f1": 0.9338959212376934,
+    "matthews_corrcoef": 0.8371241903526666,
+    "confusion_matrix": {
+      "tn": 212,
+      "fp": 12,
+      "fn": 35,
+      "tp": 332
+    },
+    "roc_auc": 0.9587570552744259,
+    "pr_auc": 0.9734609232043016
+  },
+  "baselines": {
+    "majority_class": {
+      "n_samples": 1182,
+      "n_active": 815,
+      "n_inactive": 367,
+      "threshold": 0.5,
+      "accuracy": 0.6895093062605753,
+      "precision": 0.6895093062605753,
+      "recall": 1.0,
+      "f1": 0.8162243365047571,
+      "matthews_corrcoef": 0.0,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 367,
+        "fn": 0,
+        "tp": 815
+      },
+      "roc_auc": 0.5,
+      "pr_auc": 0.6895093062605753
+    },
+    "logistic_regression": {
+      "n_samples": 1182,
+      "n_active": 815,
+      "n_inactive": 367,
+      "threshold": 0.5,
+      "accuracy": 0.8604060913705583,
+      "precision": 0.9093198992443325,
+      "recall": 0.8858895705521472,
+      "f1": 0.8974518334369174,
+      "matthews_corrcoef": 0.6795926079490289,
+      "confusion_matrix": {
+        "tn": 295,
+        "fp": 72,
+        "fn": 93,
+        "tp": 722
+      },
+      "roc_auc": 0.9139482790324467,
+      "pr_auc": 0.9558074711317734
+    }
+  },
+  "training_seconds": 8.44
+}
